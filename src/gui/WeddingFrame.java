@@ -5,6 +5,8 @@ import components.Family;
 import components.Guest;
 import validation.SeatingValidationStrategy;
 import validation.StandardSeatingValidationStrategy;
+import navigation.SeatingIterator;
+import navigation.TableIterator;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -175,7 +177,7 @@ public class WeddingFrame extends JFrame {
         leftContent.add(creationPanel);
         leftContent.add(Box.createVerticalStrut(8));
 
-        JPanel seatingPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 4));
+        JPanel seatingPanel = new JPanel(new GridLayout(2, 1, 4, 4));
         seatingPanel.setBackground(new Color(255, 253, 250));
         TitledBorder border2 = BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(new Color(215, 200, 180), 1),
@@ -186,27 +188,35 @@ public class WeddingFrame extends JFrame {
         );
         seatingPanel.setBorder(BorderFactory.createCompoundBorder(border2, new EmptyBorder(6, 6, 6, 6)));
 
+        JPanel assignRow1 = createStyledRow();
         JLabel lblGF = new JLabel("Guest/Fam:");
         lblGF.setFont(new Font("Times New Roman", Font.PLAIN, 12));
-        seatingPanel.add(lblGF);
+        assignRow1.add(lblGF);
         familyComboBox = new JComboBox<>();
         familyComboBox.setFont(new Font("Times New Roman", Font.PLAIN, 12));
         familyComboBox.setPreferredSize(new Dimension(75, 22));
-        seatingPanel.add(familyComboBox);
+        assignRow1.add(familyComboBox);
 
         JLabel lblTab = new JLabel("Table:");
         lblTab.setFont(new Font("Times New Roman", Font.PLAIN, 12));
-        seatingPanel.add(lblTab);
+        assignRow1.add(lblTab);
         tableComboBox = new JComboBox<>();
         tableComboBox.setFont(new Font("Times New Roman", Font.PLAIN, 12));
         tableComboBox.setPreferredSize(new Dimension(55, 22));
-        seatingPanel.add(tableComboBox);
+        assignRow1.add(tableComboBox);
 
+        JPanel assignRow2 = createStyledRow();
         JButton seatBtn = new StyledButton("Assign");
-        seatingPanel.add(seatBtn);
+        assignRow2.add(seatBtn);
 
         JButton removeSeatBtn = new StyledButton("Remove");
-        seatingPanel.add(removeSeatBtn);
+        assignRow2.add(removeSeatBtn);
+
+        JButton listTablesBtn = new StyledButton("List Tables");
+        assignRow2.add(listTablesBtn);
+
+        seatingPanel.add(assignRow1);
+        seatingPanel.add(assignRow2);
 
         leftContent.add(seatingPanel);
         leftContent.add(Box.createVerticalStrut(8));
@@ -446,6 +456,14 @@ public class WeddingFrame extends JFrame {
             detailsPanel.repaint();
 
             venueCanvas.repaint();
+        });
+
+        listTablesBtn.addActionListener(e -> {
+            outputArea.append("\n--- All Tables ---\n");
+            for (SeatingIterator it = new TableIterator(tables, 0); it.hasNext(); ) {
+                Table t = it.next();
+                outputArea.append("Table #" + t.getTableNumber() + " -> " + t.getTotalGuests() + "/10 guests\n");
+            }
         });
     }
 

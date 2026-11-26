@@ -8,11 +8,11 @@ public class StandardSeatingValidationStrategy implements SeatingValidationStrat
     @Override
     public boolean validateSeating(Table table, Family familyOrGuest) {
 
-        boolean isSingleGuest = familyOrGuest.getName().startsWith("Гост:") || familyOrGuest.getCount() == 1;
+        boolean isSingleGuest = familyOrGuest.getName().startsWith("Guest:") || familyOrGuest.getCount() == 1;
 
         if (!isSingleGuest) {
             long familiesCount = table.getAssignedFamilies().stream()
-                    .filter(f -> !f.getName().startsWith("Гост:") && f.getCount() > 1)
+                    .filter(f -> !f.getName().startsWith("Guest:") && f.getCount() > 1)
                     .count();
 
             if (familiesCount >= 2) {
